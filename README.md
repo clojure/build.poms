@@ -18,9 +18,13 @@ baseline for libraries contributed to Clojure, including:
   * `clojure.warnOnReflection` sets the `*warn-on-reflection*` flag during compilation
     * Defaults to false
     * This may be changed on the Maven command line to test with `*warn-on-reflection*` true
+  * `clojure.source.dir` and `clojure.testSource.dir` default to `src/main/clojure` and `src/test/clojure`
   * `project.build.sourceEncoding` set to UTF-8
+  * `project.build.outputTimestamp` set to the last git commit time for reproducible builds
 * License set to EPL 1.0
 * Build plugin configuration
+  * maven-source-plugin
+    * Generates and attaches a sources JAR
   * build-helper-maven-plugin
     * Adds src/main/clojure to the source and resource directories for the project
     * Adds src/test/clojure to the test source and test resource directories for the project
@@ -31,14 +35,18 @@ baseline for libraries contributed to Clojure, including:
     * Runs tests defined with clojure.test
     * Does *not* AOT-compile test .clj sources
   * maven-compiler-plugin
-    * Sets Java source and target version to 1.9
+    * Sets Java source and target version to 1.8
     * Sets Java source file encoding to UTF-8
   * maven-release-plugin
     * Prevents tags and other changes from being pushed to Git when a release build fails
-  * nexus-staging-maven-plugin
-    * Deploy to Nexus repo (in this case, the sonatype repo)
-  * maven-gpg-plugin
-    * Sign artifacts prior to deployment 
+    * Tags releases as `v<version>`
+  * central-publishing-maven-plugin
+    * Deploys to Maven Central via the Sonatype Central Portal (auto-publishes)
+  * git-commit-id-maven-plugin
+    * Captures git commit info (used for `project.build.outputTimestamp`)
+    * Writes `git.properties` into the build output directory
+  * maven-gpg-plugin (in the `sign` profile)
+    * Sign artifacts prior to deployment
 * Dependencies
   * Adds dependency on a Clojure release defined by the `clojure.version` property
 
